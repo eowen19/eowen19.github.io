@@ -1,11 +1,6 @@
 ---
 title: "my first blog post"
 description: "a short description that appears on the listing page"
-author: 
-    - name: Elyse Owen
-      url: https://eowen19.github.io
-      affliation: Master of Environmental Data Science Program at the Bren School
-      affliation-url: https://ucsb-meds.github.io
 date: 11-04-2026
 categories: [Quarto, R, MEDS, Geospatial]
 citation: 
@@ -16,4 +11,10 @@ draft: false
 ---
  Here is where the blog post content begins
 
- 
+### Method 1 to add footnote
+I am going to insert a footnote here[^1]
+
+[^1]: Here is the associated footnote text
+
+### Method 2 to add a footnote - inline
+I am going to insert an inline footnote here^[here is my inline footnote]

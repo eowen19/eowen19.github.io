@@ -2,3 +2,9 @@
 freeze: auto
 # banner style title blocks
 title-block-banner: true
+# author info applied to all posts
+author: 
+  - name: Elyse Owen
+      url: https://eowen19.github.io
+      affliation: Master of Environmental Data Science Program at the Bren School
+      affliation-url: https://ucsb-meds.github.io 
