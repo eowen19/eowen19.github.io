@@ -25,6 +25,13 @@
     "href": "posts/2026-11-04-test-blog/index.html",
     "title": "my first blog post",
     "section": "",
-    "text": "Here is where the blog post content begins\n\n\n\nCitationBibTeX citation:@online{owen2026,\n  author = {Owen, Elyse},\n  title = {My First Blog Post},\n  date = {2026-11-04},\n  url = {https://eowen19.github.io/posts/2026-11-4-test-blog/},\n  langid = {en}\n}\nFor attribution, please cite this work as:\nOwen, Elyse. 2026. “My First Blog Post.” November 4. https://eowen19.github.io/posts/2026-11-4-test-blog/."
+    "text": "Here is where the blog post content begins"
+  },
+  {
+    "objectID": "posts/2026-11-04-test-blog/index.html#footnotes",
+    "href": "posts/2026-11-04-test-blog/index.html#footnotes",
+    "title": "my first blog post",
+    "section": "Footnotes",
+    "text": "Footnotes\n\n\nHere is the associated footnote text↩︎\nhere is my inline footnote↩︎"
   }
 ]
