@@ -1,0 +1,19 @@
+---
+title: "my first blog post"
+description: "a short description that appears on the listing page"
+author: 
+    - name: Elyse Owen
+      url: https://eowen19.github.io
+      affliation: Master of Environmental Data Science Program at the Bren School
+      affliation-url: https://ucsb-meds.github.io
+date: 11-04-2026
+categories: [Quarto, R, MEDS, Geospatial]
+citation: 
+    url: https://eowen19.github.io/posts/2026-11-4-test-blog/
+image: ../images path
+draft: false
+
+---
+ Here is where the blog post content begins
+
+ 
