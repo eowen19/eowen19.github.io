@@ -10,6 +10,10 @@ about:
     
 ---
 
-This is where the bio will go
+Originally from Soquel, California, Elyse earned her B.A. in Political Science from George Washington University in 2021, and continued on to earn a BSc (Hons) in Environmental Science from the University of Dundee in 2026. During her time at Dundee, she wrote her honours dissertation on the ‘Ecological and Biogeographical Effects Pre- and Post-Wildland Fire in Northern California utilising Satellite Data’. Her dissertation, along with her classes at Dundee, has driven her interest in environmental data science and analysis, with a particular interest in remote sensing and the use of satellite imagery to better understand changes in land and vegetation.
+
+At Bren, Elyse is keen to further develop her skills in data analysis and visualisation, as well as in remote sensing and GIS. She hopes to focus her work towards natural disaster response and analysis, including using geospatial data to better map impacted areas. 
+
+Outside of academics, Elyse enjoys hiking and horseback riding, as well as working as a riding instructor.  
 
 To learn more about Quarto websites visit <https://quarto.org/docs/websites>.
