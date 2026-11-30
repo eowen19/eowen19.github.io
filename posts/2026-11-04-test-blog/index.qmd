@@ -2,6 +2,11 @@
 title: "Initial Blog Post"
 description: "A short description that appears on the listing page"
 date: 11-04-2026
+author: 
+  - name: Elyse Owen
+    url: https://eowen19.github.io
+    affliation: Master of Environmental Data Science Program at the Bren School
+    affliation-url: https://ucsb-meds.github.io 
 categories: [Quarto, R, MEDS, Geospatial]
 bibliography: references.bib
 citation: 
