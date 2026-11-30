@@ -1,6 +1,6 @@
 ---
-title: "my first blog post"
-description: "a short description that appears on the listing page"
+title: "Initial Blog Post"
+description: "A short description that appears on the listing page"
 date: 11-04-2026
 categories: [Quarto, R, MEDS, Geospatial]
 bibliography: references.bib
