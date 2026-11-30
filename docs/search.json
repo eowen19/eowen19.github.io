@@ -7,20 +7,6 @@
     "text": "About this site"
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Elyse Owen",
-    "section": "",
-    "text": "This is where the bio will go\nTo learn more about Quarto websites visit https://quarto.org/docs/websites."
-  },
-  {
-    "objectID": "posts.html",
-    "href": "posts.html",
-    "title": "my blog",
-    "section": "",
-    "text": "my first blog post\n\n\n\nQuarto\n\nR\n\nMEDS\n\nGeospatial\n\n\n\na short description that appears on the listing page\n\n\n\nElyse Owen\n\n\nNov 4, 2026\n\n\n\n\n\n\nNo matching items"
-  },
-  {
     "objectID": "posts/2026-11-04-test-blog/index.html",
     "href": "posts/2026-11-04-test-blog/index.html",
     "title": "my first blog post",
@@ -33,5 +19,19 @@
     "title": "my first blog post",
     "section": "Footnotes",
     "text": "Footnotes\n\n\nHere is the associated footnote text↩︎\nhere is my inline footnote↩︎"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Elyse Owen",
+    "section": "",
+    "text": "Originally from Soquel, California, Elyse earned her B.A. in Political Science from George Washington University in 2021, and continued on to earn a BSc (Hons) in Environmental Science from the University of Dundee in 2026. During her time at Dundee, she wrote her honours dissertation on the ‘Ecological and Biogeographical Effects Pre- and Post-Wildland Fire in Northern California utilising Satellite Data’. Her dissertation, along with her classes at Dundee, has driven her interest in environmental data science and analysis, with a particular interest in remote sensing and the use of satellite imagery to better understand changes in land and vegetation.\nAt Bren, Elyse is keen to further develop her skills in data analysis and visualisation, as well as in remote sensing and GIS. She hopes to focus her work towards natural disaster response and analysis, including using geospatial data to better map impacted areas.\nOutside of academics, Elyse enjoys hiking and horseback riding, as well as working as a riding instructor.\nTo learn more about Quarto websites visit https://quarto.org/docs/websites."
+  },
+  {
+    "objectID": "posts.html",
+    "href": "posts.html",
+    "title": "Blogs",
+    "section": "",
+    "text": "my first blog post\n\n\n\nQuarto\n\nR\n\nMEDS\n\nGeospatial\n\n\n\na short description that appears on the listing page\n\n\n\nElyse Owen\n\n\nNov 4, 2026\n\n\n\n\n\n\nNo matching items"
   }
 ]
