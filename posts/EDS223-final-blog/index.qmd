@@ -21,6 +21,7 @@ Understanding the areas that are most suitable for development is key in underst
 ## Load R libraries and datasets
 Before any calculations can be conducted, the libraries necessary for data processing, developing a function, and conducting the data analysis must be loaded. Following the loading of the libraries, the data itself must be loaded. The data for this analysis blog is composed of five rasters that contain average annual sea surface temperature as .tif files for the years 2008 - 2012. Additionally, there is a singular raster contain the depth data for the region, and a singular .shp file that designates the region of study. 
 ```{r}
+#| warning: false
 ## Load libraries
 library(sf)          # vector handling
 library(terra)       # raster handling
@@ -46,6 +47,7 @@ regions <- st_read(here::here('posts/EDS223-final-blog/data/wc_regions_clean.shp
 ## Refine data
 After loading in the libraries and the data, the work of refining the data down begins. The first step will be to stack the five rasters of average annual sea surface temperature into one raster, denoted as `average_sst_stack`. This provides an average sea surface temperature raster that we can go on to use in our calculations. We will then use that raster to calculate the mean sea surface temperature, as well as converting the mean sea surface temperature value from Kelvin to Celsius. The raster is then cropped to match the extent of the region of interest (ROI) 
 ```{r}
+#| warning: false
 ## Stack the average SST rasters together, calculate the mean, convert to from Kelvin to Celsius
 average_sst_stack <- c(average_sst_2008, average_sst_2009, average_sst_2010, average_sst_2011, average_sst_2012)
 mean_sst <- mean(average_sst_stack, na.rm = TRUE)
@@ -61,6 +63,7 @@ average_sst_c <- project(average_sst_c, crs(depth_resampl))
 
 
 ```{r}
+#| warning: false
 ## Build a function to classify ideal regions for aquaculture
 Species_Regions <- function(minimum_sst,maximum_sst,minimum_depth,maximum_depth,
 species_name) {
@@ -112,6 +115,8 @@ species_name) {
 ## Final calculations and maps
 To visualise the most suitable regions for shrimp and oyster cultivation, the function `Species_Regions` is run for shrimp and oysters specifically. 
 ```{r}
+#| warning: false
+
 ## Run function on shrimp
 Species_Regions(minimum_sst = 6, maximum_sst = 12, minimum_depth = -457, maximum_depth = -36, species_name = 'Suitable Areas for Shrimp Development')
 ## Run function on oysters
