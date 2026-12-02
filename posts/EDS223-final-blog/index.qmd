@@ -9,7 +9,7 @@ author:
 categories: [Quarto, R, MEDS, Geospatial]
 bibliography: references.bib
 citation: 
-    url: https://eowen19.github.io/posts/2026-11-4-test-blog/
+    url: https://eowen19.github.io/posts/EDS223-final-blog/
 image: ../images path
 draft: true
 ---
