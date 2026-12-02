@@ -11,7 +11,7 @@ bibliography: references.bib
 citation: 
     url: https://eowen19.github.io/posts/EDS223-final-blog/
 image: ../images path
-draft: true
+draft: false
 ---
 # Introduction
 ## About
