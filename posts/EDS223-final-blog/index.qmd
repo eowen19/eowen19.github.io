@@ -1,6 +1,6 @@
 ---
-title: "EDS223 - Portfolio Repository"
-subtitle: "Identifying Ideal Areas for Oyster and Shrimp Development"
+title: "Geospatial Analysis using Sea Surface Temperature and Ocean Depth to Identify Aquaculture Regions"
+subtitle: "Identifying Ideal Regions for Oyster and Shrimp Development along the Pacific Coast"
 author: 
   - name: Elyse Owen
     url: https://eowen19.github.io
