@@ -197,6 +197,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#about" id="toc-about" class="nav-link" data-scroll-target="#about">About</a></li>
   <li><a href="#load-r-libraries-and-datasets" id="toc-load-r-libraries-and-datasets" class="nav-link" data-scroll-target="#load-r-libraries-and-datasets">Load R libraries and datasets</a></li>
   <li><a href="#refine-data" id="toc-refine-data" class="nav-link" data-scroll-target="#refine-data">Refine data</a></li>
+  <li><a href="#build-a-function" id="toc-build-a-function" class="nav-link" data-scroll-target="#build-a-function">Build a function</a></li>
   <li><a href="#final-calculations-and-maps" id="toc-final-calculations-and-maps" class="nav-link" data-scroll-target="#final-calculations-and-maps">Final calculations and maps</a></li>
   <li><a href="#data-access" id="toc-data-access" class="nav-link" data-scroll-target="#data-access">Data Access</a></li>
   </ul></li>
@@ -254,7 +255,7 @@ Geodetic CRS:  WGS 84</code></pre>
 </section>
 <section id="refine-data" class="level2">
 <h2 class="anchored" data-anchor-id="refine-data">Refine data</h2>
-<p>After loading in the libraries and the data, the work of refining the data down begins. The first step will be to stack the five rasters of average annual sea surface temperature into one raster, denoted as <code>average_sst_stack</code>. This provides an average sea surface temperature raster that we can go on to use in our calculations. We will then use that raster to calculate the mean sea surface temperature, as well as converting the mean sea surface temperature value from Kelvin to Celsius. The raster is then cropped to match the extent of the region of interest (ROI)</p>
+<p>After loading in the libraries and the data, the work of refining the data down begins. The first step will be to stack the five rasters of average annual sea surface temperature into one raster, denoted as <code>average_sst_stack</code>. This provides an average sea surface temperature raster that we can go on to use in our calculations. We will then use that raster to calculate the mean sea surface temperature, as well as converting the mean sea surface temperature value from Kelvin to Celsius. The depth raster is then cropped to match the extent of the sea surface temperature raster, and the CRSs are checked to ensure that they match.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="do">## Stack the average SST rasters together, calculate the mean, convert to from Kelvin to Celsius</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>average_sst_stack <span class="ot">&lt;-</span> <span class="fu">c</span>(average_sst_2008, average_sst_2009, average_sst_2010, average_sst_2011, average_sst_2012)</span>
@@ -267,6 +268,10 @@ Geodetic CRS:  WGS 84</code></pre>
 <span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>depth_resampl <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">resample</span>(depth_cropped, <span class="at">y =</span> average_sst_c, <span class="at">method =</span> <span class="st">"bilinear"</span>)</span>
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>average_sst_c <span class="ot">&lt;-</span> <span class="fu">project</span>(average_sst_c, <span class="fu">crs</span>(depth_resampl))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+</section>
+<section id="build-a-function" class="level2">
+<h2 class="anchored" data-anchor-id="build-a-function">Build a function</h2>
+<p>In this section, we will build a function that will take the minimum and maximum sea surface temperatures and depths for suitable habitation to calculate the regions of best fit to map which areas are most suited for aquaculture cultivation. To ensure that the function is versatile, the function takes generalised inputs that will later be specified per species.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="do">## Build a function to classify ideal regions for aquaculture</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>Species_Regions <span class="ot">&lt;-</span> <span class="cf">function</span>(minimum_sst,maximum_sst,minimum_depth,maximum_depth,</span>
@@ -318,7 +323,7 @@ Geodetic CRS:  WGS 84</code></pre>
 </section>
 <section id="final-calculations-and-maps" class="level2">
 <h2 class="anchored" data-anchor-id="final-calculations-and-maps">Final calculations and maps</h2>
-<p>To visualise the most suitable regions for shrimp and oyster cultivation, the function <code>Species_Regions</code> is run for shrimp and oysters specifically.</p>
+<p>To visualise the most suitable regions for shrimp and oyster cultivation, the function <code>Species_Regions</code> is run for shrimp and oysters specifically. Given the design of the function, the final output is two maps, one showing ideal regions for shrimp and one showing ideal regions for oyster. .</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="do">## Run function on shrimp</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">Species_Regions</span>(<span class="at">minimum_sst =</span> <span class="dv">6</span>, <span class="at">maximum_sst =</span> <span class="dv">12</span>, <span class="at">minimum_depth =</span> <span class="sc">-</span><span class="dv">457</span>, <span class="at">maximum_depth =</span> <span class="sc">-</span><span class="dv">36</span>, <span class="at">species_name =</span> <span class="st">'Suitable Areas for Shrimp Development'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
