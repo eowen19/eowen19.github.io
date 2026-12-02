@@ -1,6 +1,7 @@
 ---
 title: "Geospatial Analysis using Sea Surface Temperature and Ocean Depth to Identify Aquaculture Regions"
-subtitle: "Identifying Ideal Regions for Oyster and Shrimp Development along the Pacific Coast"
+description: "Identifying Ideal Regions for Oyster and Shrimp Development along the Pacific Coast"
+date: 12-02-2026
 author: 
   - name: Elyse Owen
     url: https://eowen19.github.io
