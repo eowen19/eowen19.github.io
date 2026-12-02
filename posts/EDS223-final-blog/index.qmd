@@ -31,15 +31,16 @@ library(spData) # spatial data
 library(spDataLarge) # spatial data
 library(geodata) # spatial data
 library(stars)
+library(here)
 
 ## Load the data
-average_sst_2008 <- rast('posts/EDS223-final-blog/data/average_annual_sst_2008.tif')
-average_sst_2009 <- rast('posts/EDS223-final-blog/data/average_annual_sst_2009.tif')
-average_sst_2010 <- rast('posts/EDS223-final-blog/data/average_annual_sst_2010.tif')
-average_sst_2011 <- rast('posts/EDS223-final-blog/data/average_annual_sst_2011.tif')
-average_sst_2012 <- rast('posts/EDS223-final-blog/data/average_annual_sst_2012.tif')
-depth <- rast('posts/EDS223-final-blog/data/depth.tif')
-regions <- st_read('posts/EDS223-final-blog/data/wc_regions_clean.shp')
+average_sst_2008 <- rast(here::here('posts/EDS223-final-blog/data/average_annual_sst_2008.tif'))
+average_sst_2009 <- rast(here::here('posts/EDS223-final-blog/data/average_annual_sst_2009.tif'))
+average_sst_2010 <- rast(here::here('posts/EDS223-final-blog/data/average_annual_sst_2010.tif'))
+average_sst_2011 <- rast(here::here('posts/EDS223-final-blog/data/average_annual_sst_2011.tif'))
+average_sst_2012 <- rast(here::here('posts/EDS223-final-blog/data/average_annual_sst_2012.tif'))
+depth <- rast(here::here('posts/EDS223-final-blog/data/depth.tif'))
+regions <- st_read(here::here('posts/EDS223-final-blog/data/wc_regions_clean.shp'))
 ```
 
 ## Refine data
