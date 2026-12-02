@@ -12,7 +12,7 @@ bibliography: references.bib
 citation: 
     url: https://eowen19.github.io/posts/2026-11-4-test-blog/
 image: ../images path
-draft: false
+draft: true
 ---
 
 Here is where the blog post content begins
