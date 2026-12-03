@@ -8,7 +8,7 @@
 
 <meta name="author" content="Elyse Owen">
 
-<title>About – Elyse Owen</title>
+<title>Geospatial Analysis of Eaton and Palisades Fires – Elyse Owen</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -158,7 +158,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <header id="title-block-header" class="quarto-title-block default page-columns page-full">
   <div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-page-left">
-      <h1 class="title">About</h1>
+      <h1 class="title">Geospatial Analysis of Eaton and Palisades Fires</h1>
                       </div>
   </div>
     
@@ -185,14 +185,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#highlights-of-analysis" id="toc-highlights-of-analysis" class="nav-link active" data-scroll-target="#highlights-of-analysis">Highlights of Analysis</a></li>
+  <li><a href="#false-colour-imagery-analysis-and-land-cover-classification" id="toc-false-colour-imagery-analysis-and-land-cover-classification" class="nav-link active" data-scroll-target="#false-colour-imagery-analysis-and-land-cover-classification">False Colour Imagery Analysis and Land Cover Classification</a></li>
+  <li><a href="#about" id="toc-about" class="nav-link" data-scroll-target="#about">About</a></li>
+  <li><a href="#highlights-of-analysis" id="toc-highlights-of-analysis" class="nav-link" data-scroll-target="#highlights-of-analysis">Highlights of Analysis</a></li>
   <li><a href="#dataset-descriptions" id="toc-dataset-descriptions" class="nav-link" data-scroll-target="#dataset-descriptions">Dataset descriptions</a></li>
   <li><a href="#link-to-github-repository" id="toc-link-to-github-repository" class="nav-link" data-scroll-target="#link-to-github-repository">Link to GitHub Repository</a></li>
-  <li><a href="#false-colour-analysis" id="toc-false-colour-analysis" class="nav-link" data-scroll-target="#false-colour-analysis">False Colour Analysis</a></li>
+  <li><a href="#false-colour-analysis" id="toc-false-colour-analysis" class="nav-link" data-scroll-target="#false-colour-analysis">False Colour Analysis</a>
+  <ul class="collapse">
+  <li><a href="#analysis-and-discussion" id="toc-analysis-and-discussion" class="nav-link" data-scroll-target="#analysis-and-discussion">Analysis and Discussion</a></li>
+  </ul></li>
   <li><a href="#land-cover-analysis" id="toc-land-cover-analysis" class="nav-link" data-scroll-target="#land-cover-analysis">Land Cover Analysis</a>
   <ul class="collapse">
-  <li><a href="#land-cover-analysis-1" id="toc-land-cover-analysis-1" class="nav-link" data-scroll-target="#land-cover-analysis-1">Land cover analysis</a></li>
+  <li><a href="#analysis-and-discussion-1" id="toc-analysis-and-discussion-1" class="nav-link" data-scroll-target="#analysis-and-discussion-1">Analysis and Discussion</a></li>
   </ul></li>
+  <li><a href="#data-sourcing" id="toc-data-sourcing" class="nav-link" data-scroll-target="#data-sourcing">Data Sourcing</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
     </div>
@@ -203,7 +210,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 
+<section id="false-colour-imagery-analysis-and-land-cover-classification" class="level2">
+<h2 class="anchored" data-anchor-id="false-colour-imagery-analysis-and-land-cover-classification">False Colour Imagery Analysis and Land Cover Classification</h2>
+</section>
+<section id="about" class="level2">
+<h2 class="anchored" data-anchor-id="about">About</h2>
 <p>In early January of 2025, the Eaton and Palisades fires burned through portions of Los Angeles county, destroying many residences and leaving communities realing in the aftermath. The first part of this blog post analysis looks at the fire perimeters of both fires, as well as a Landsat8 image captured on 23 February 2025. The fire perimeters, when combined with the Landsat8 image, show the burn scars of the two fires. Additionally, this analysis looks at land cover within the Eaton and Palisades burn perimeters to aid in better understanding the type and extent of damage across the region. The final map is produced as a false-colour composite to better highlight the burn scars in comparision to the surrounding vegetation.</p>
+</section>
 <section id="highlights-of-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="highlights-of-analysis">Highlights of Analysis</h2>
 <ul>
@@ -331,7 +344,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
+<section id="analysis-and-discussion" class="level3">
+<h3 class="anchored" data-anchor-id="analysis-and-discussion">Analysis and Discussion</h3>
 <p>Our false colour imagery dramatically shows the constrast between the areas where the Eaton and Palisades fires burned, and areas that were not immediately disturbed by the fires. The false colour image provides a stronger constrast than a true colour image would, as the near-infrared, short-wave infrared, and red bands reflect changes in vegetation and land cover more clearly than the true colour bands of green, blue and red can.</p>
+</section>
 </section>
 <section id="land-cover-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="land-cover-analysis">Land Cover Analysis</h2>
@@ -424,12 +440,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<section id="land-cover-analysis-1" class="level3">
-<h3 class="anchored" data-anchor-id="land-cover-analysis-1">Land cover analysis</h3>
+<section id="analysis-and-discussion-1" class="level3">
+<h3 class="anchored" data-anchor-id="analysis-and-discussion-1">Analysis and Discussion</h3>
 <p>From this land cover analysis, we can see that much of the western and some of the south-western portions of the Eaton fire perimeter were built up areas, while much of the eastern and north-eastern portions of the perimeter are rangeland and forest. There are minimal amounts of bare ground areas, and seemingly no croplands within the perimeter. This further aligns with what we know to be true of the area. The lack of water, with one small exception in the south-west, is unsurprising, considering that the Eaton fire did not burn up to the Pacific Ocean.</p>
-
-
 </section>
+</section>
+<section id="data-sourcing" class="level2">
+<h2 class="anchored" data-anchor-id="data-sourcing">Data Sourcing</h2>
+<ul>
+<li>The perimeters of the Eaton and Palisades fires can be found at: https://data.lacounty.gov/maps/ad51845ea5fb4eb483bc2a7c38b2370c/about</li>
+<li>The Landsat8 data was sourced from the Microsoft Planetary Computer, and can be accessed as landsat8-2025-02-23-palisades-eaton.nc via GoogleDrive here: https://drive.google.com/drive/folders/1USqhiMLyN8GE05B8WJmHabviJGnmAsLP</li>
+<li>The California state perimeters can be found within this Google Drive: https://drive.google.com/drive/folders/1USqhiMLyN8GE05B8WJmHabviJGnmAsLP</li>
+<li>The land cover classification labels can be accessed from the same Google Drive within the land-cover-stats-data folder: https://drive.google.com/drive/folders/1USqhiMLyN8GE05B8WJmHabviJGnmAsLP</li>
+<li>The land cover data was accessed through the Microsoft Planetary Computer and can be accessed from within the code listed above.</li>
+</ul>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<p>County of Los Angeles. (2025). <em>Palisades and Eaton Dissolved Fire Perimeters (2025)</em>[Dataset]. County of Los Angeles. https://data.lacounty.gov/maps/ad51845ea5fb4eb483bc2a7c38b2370c/about</p>
+<p>Landsat Collection 2 Level-2. <em>Landsat 8</em>[Dataset]. Microsoft Planetary Computer. https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2</p>
+
+
 </section>
 
 </main> <!-- /main -->
