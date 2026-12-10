@@ -12,11 +12,14 @@ bibliography: references.bib
 citation: 
     url: https://eowen19.github.io/posts/EDS223-final-blog/
 image: "images/spot_prawn.jpg"
-html:
-    code-fold: true
+format:
+    html:
+        code-fold: true
 draft: false
 ---
 # Introduction
+
+![Spot Prawn](images/spot_prawn.jpg)
 
 ## About
 Understanding the most ideal regions for aquaculture cultivation is key in understanding ocean health and sustainable aquaculture. Not only does sustainable aquaculture help increase and diverse food sources, but it also helps maintain ocean health within the region (https://caseagrant.ucsd.edu/our-work/discover-california-seafood/aquaculture-california). Within this analysis, oyster and shrimp are used as species of study, however, any aquatic species living and developing along the coastline of Washington, Oregon, and California. 
@@ -24,20 +27,23 @@ Understanding the most ideal regions for aquaculture cultivation is key in under
 This blog analysis assesses ocean depth and sea surface temperature to calculate the most appropriate zones to cultivate oysters and shrimp. The greater region of study is the Pacifc Coast of the United States, reaching from the Canadian border in the North to the Mexican border in the South. For the shrimp, the most suitable area for cultivation is off the coast of Oregon. For oysters, the most suitable area for cultivation is off the Central Coast of California. 
 Understanding the areas that are most suitable for development is key in understanding how continued species richness can be cultivated, as well as how to best protect species that are threatened, either from predation or exploitation. 
 
+
 ## Data Access
-The data can be accessed at: https://drive.google.com/file/d/1u-iwnPDbe6ZK7wSFVMI-PpCKaRQ3RVmg/view
+- The data can be accessed via Google Drive [here](https://drive.google.com/file/d/1u-iwnPDbe6ZK7wSFVMI-PpCKaRQ3RVmg/view)
 The data must be downloaded and unzipped to be used.
-The average annual sea surface temperature data is derived from NOAA's 5km Daily Global Satellite Sea Surface Temperature Anomoly v3.1. The NOAA page can be found here: https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php
-The bathymetry (depth) data is derived from the General Bathymetric Chart of the Oceans (GEBCO). The page can be accessed here: https://www.gebco.net/data-products/gridded-bathymetry-data#area
-The exclusive economic zones (regions) data is derived from marineregions.org, which can be accessed here: https://www.marineregions.org/eez.php
-The oyster and shrimp data was sourced from SeaLifeBase. SeaLifeBase can be found here: https://www.sealifebase.ca/search.php 
-Information of California aquaculture was sourced here: https://caseagrant.ucsd.edu/our-work/discover-california-seafood/aquaculture-california 
+- The average annual sea surface temperature data is derived from NOAA's 5km Daily Global Satellite Sea Surface Temperature Anomoly v3.1. The NOAA page can be found [here](https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php)
+- The bathymetry (depth) data is derived from the General Bathymetric Chart of the Oceans (GEBCO). The page can be accessed [here](https://www.gebco.net/data-products/gridded-bathymetry-data#area)
+- The exclusive economic zones (regions) data is derived from marineregions.org, which can be accessed [here](https://www.marineregions.org/eez.php)
+- The oyster and shrimp data was sourced from SeaLifeBase. SeaLifeBase can be found [here](https://www.sealifebase.ca/search.php)
+Information of California aquaculture was sourced [here](https://caseagrant.ucsd.edu/our-work/discover-california-seafood/aquaculture-california)
 
 # Data Calculations
 ## Load R libraries and datasets
 Before any calculations can be conducted, the libraries necessary for data processing, developing a function, and conducting the data analysis must be loaded. Following the loading of the libraries, the data itself must be loaded. The data for this analysis blog is composed of five rasters that contain average annual sea surface temperature as .tif files for the years 2008 - 2012. Additionally, there is a singular raster contain the depth data for the region, and a singular .shp file that designates the region of study. 
 ```{r}
 #| warning: false
+#| messages: false
+#| output: false
 ## Load libraries
 library(sf)          # vector handling
 library(terra)       # raster handling
@@ -64,6 +70,7 @@ regions <- st_read(here::here('posts/EDS223-final-blog/data/wc_regions_clean.shp
 After loading in the libraries and the data, the work of refining the data down begins. The first step will be to stack the five rasters of average annual sea surface temperature into one raster, denoted as `average_sst_stack`. This provides an average sea surface temperature raster that we can go on to use in our calculations. We will then use that raster to calculate the mean sea surface temperature, as well as converting the mean sea surface temperature value from Kelvin to Celsius. The depth raster is then cropped to match the extent of the sea surface temperature raster, and the CRSs are checked to ensure that they match.  
 ```{r}
 #| warning: false
+#| messages: false
 ## Stack the average SST rasters together, calculate the mean, convert to from Kelvin to Celsius
 average_sst_stack <- c(average_sst_2008, average_sst_2009, average_sst_2010, average_sst_2011, average_sst_2012)
 mean_sst <- mean(average_sst_stack, na.rm = TRUE)
@@ -80,6 +87,7 @@ average_sst_c <- project(average_sst_c, crs(depth_resampl))
 In this section, we will build a function that will take the minimum and maximum sea surface temperatures and depths for suitable habitation to calculate the regions of best fit to map which areas are most suited for aquaculture cultivation. To ensure that the function is versatile, the function takes generalised inputs that will later be specified per species. 
 ```{r}
 #| warning: false
+#| messages: false
 ## Build a function to classify ideal regions for aquaculture
 Species_Regions <- function(minimum_sst,maximum_sst,minimum_depth,maximum_depth,
 species_name) {
@@ -132,12 +140,15 @@ species_name) {
 To visualise the most suitable regions for shrimp and oyster cultivation, the function `Species_Regions` is run for shrimp and oysters specifically. Given the design of the function, the final output is two maps, one showing ideal regions for shrimp and one showing ideal regions for oyster. 
 ```{r}
 #| warning: false
+#| messages: false
 
 ## Run function on shrimp
 Species_Regions(minimum_sst = 6, maximum_sst = 12, minimum_depth = -457, maximum_depth = -36, species_name = 'Suitable Areas for Shrimp Development')
 ```
 
 ```{r}
+#| warning: false
+#| messages: false
 ## Run function on oysters
 Species_Regions(minimum_sst = 11, maximum_sst = 30, minimum_depth = -70, maximum_depth = 0, species_name = 'Suitable Areas for Oyster Development')
 ```

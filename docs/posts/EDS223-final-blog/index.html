@@ -229,6 +229,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="introduction" class="level1">
 <h1>Introduction</h1>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/spot_prawn.jpg" class="img-fluid figure-img"></p>
+<figcaption>Spot Prawn</figcaption>
+</figure>
+</div>
 <section id="about" class="level2">
 <h2 class="anchored" data-anchor-id="about">About</h2>
 <p>Understanding the most ideal regions for aquaculture cultivation is key in understanding ocean health and sustainable aquaculture. Not only does sustainable aquaculture help increase and diverse food sources, but it also helps maintain ocean health within the region (https://caseagrant.ucsd.edu/our-work/discover-california-seafood/aquaculture-california). Within this analysis, oyster and shrimp are used as species of study, however, any aquatic species living and developing along the coastline of Washington, Oregon, and California.</p>
@@ -236,7 +242,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="data-access" class="level2">
 <h2 class="anchored" data-anchor-id="data-access">Data Access</h2>
-<p>The data can be accessed at: https://drive.google.com/file/d/1u-iwnPDbe6ZK7wSFVMI-PpCKaRQ3RVmg/view The data must be downloaded and unzipped to be used. The average annual sea surface temperature data is derived from NOAA’s 5km Daily Global Satellite Sea Surface Temperature Anomoly v3.1. The NOAA page can be found here: https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php The bathymetry (depth) data is derived from the General Bathymetric Chart of the Oceans (GEBCO). The page can be accessed here: https://www.gebco.net/data-products/gridded-bathymetry-data#area The exclusive economic zones (regions) data is derived from marineregions.org, which can be accessed here: https://www.marineregions.org/eez.php The oyster and shrimp data was sourced from SeaLifeBase. SeaLifeBase can be found here: https://www.sealifebase.ca/search.php Information of California aquaculture was sourced here: https://caseagrant.ucsd.edu/our-work/discover-california-seafood/aquaculture-california</p>
+<ul>
+<li>The data can be accessed via Google Drive <a href="https://drive.google.com/file/d/1u-iwnPDbe6ZK7wSFVMI-PpCKaRQ3RVmg/view">here</a> The data must be downloaded and unzipped to be used.</li>
+<li>The average annual sea surface temperature data is derived from NOAA’s 5km Daily Global Satellite Sea Surface Temperature Anomoly v3.1. The NOAA page can be found <a href="https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php">here</a></li>
+<li>The bathymetry (depth) data is derived from the General Bathymetric Chart of the Oceans (GEBCO). The page can be accessed <a href="https://www.gebco.net/data-products/gridded-bathymetry-data#area">here</a></li>
+<li>The exclusive economic zones (regions) data is derived from marineregions.org, which can be accessed <a href="https://www.marineregions.org/eez.php">here</a></li>
+<li>The oyster and shrimp data was sourced from SeaLifeBase. SeaLifeBase can be found <a href="https://www.sealifebase.ca/search.php">here</a> Information of California aquaculture was sourced <a href="https://caseagrant.ucsd.edu/our-work/discover-california-seafood/aquaculture-california">here</a></li>
+</ul>
 </section>
 </section>
 <section id="data-calculations" class="level1">
@@ -244,7 +256,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="load-r-libraries-and-datasets" class="level2">
 <h2 class="anchored" data-anchor-id="load-r-libraries-and-datasets">Load R libraries and datasets</h2>
 <p>Before any calculations can be conducted, the libraries necessary for data processing, developing a function, and conducting the data analysis must be loaded. Following the loading of the libraries, the data itself must be loaded. The data for this analysis blog is composed of five rasters that contain average annual sea surface temperature as .tif files for the years 2008 - 2012. Additionally, there is a singular raster contain the depth data for the region, and a singular .shp file that designates the region of study.</p>
-<div class="cell">
+<div class="cell" data-messages="false">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="do">## Load libraries</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sf)          <span class="co"># vector handling</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(terra)       <span class="co"># raster handling</span></span>
@@ -265,92 +279,92 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>average_sst_2012 <span class="ot">&lt;-</span> <span class="fu">rast</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">'posts/EDS223-final-blog/data/average_annual_sst_2012.tif'</span>))</span>
 <span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>depth <span class="ot">&lt;-</span> <span class="fu">rast</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">'posts/EDS223-final-blog/data/depth.tif'</span>))</span>
 <span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>regions <span class="ot">&lt;-</span> <span class="fu">st_read</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">'posts/EDS223-final-blog/data/wc_regions_clean.shp'</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Reading layer `wc_regions_clean' from data source 
-  `/Users/elyseowen/eowen19.github.io/posts/EDS223-final-blog/data/wc_regions_clean.shp' 
-  using driver `ESRI Shapefile'
-Simple feature collection with 5 features and 5 fields
-Geometry type: MULTIPOLYGON
-Dimension:     XY
-Bounding box:  xmin: -129.1635 ymin: 30.542 xmax: -117.097 ymax: 49.00031
-Geodetic CRS:  WGS 84</code></pre>
-</div>
+</details>
 </div>
 </section>
 <section id="refine-data" class="level2">
 <h2 class="anchored" data-anchor-id="refine-data">Refine data</h2>
 <p>After loading in the libraries and the data, the work of refining the data down begins. The first step will be to stack the five rasters of average annual sea surface temperature into one raster, denoted as <code>average_sst_stack</code>. This provides an average sea surface temperature raster that we can go on to use in our calculations. We will then use that raster to calculate the mean sea surface temperature, as well as converting the mean sea surface temperature value from Kelvin to Celsius. The depth raster is then cropped to match the extent of the sea surface temperature raster, and the CRSs are checked to ensure that they match.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="do">## Stack the average SST rasters together, calculate the mean, convert to from Kelvin to Celsius</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>average_sst_stack <span class="ot">&lt;-</span> <span class="fu">c</span>(average_sst_2008, average_sst_2009, average_sst_2010, average_sst_2011, average_sst_2012)</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>mean_sst <span class="ot">&lt;-</span> <span class="fu">mean</span>(average_sst_stack, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>average_sst_c <span class="ot">&lt;-</span> mean_sst <span class="sc">-</span> <span class="fl">273.15</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="do">## Crop depth raster to the extent of the SST raster, resample to the depth raster. C</span></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>sst <span class="ot">&lt;-</span> <span class="fu">ext</span>(<span class="sc">-</span><span class="fl">131.9848</span>, <span class="sc">-</span><span class="fl">114.9867</span>, <span class="fl">29.99305</span>, <span class="fl">49.98842</span>) </span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>depth_cropped <span class="ot">&lt;-</span> <span class="fu">crop</span>(depth, sst)</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>depth_resampl <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">resample</span>(depth_cropped, <span class="at">y =</span> average_sst_c, <span class="at">method =</span> <span class="st">"bilinear"</span>)</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>average_sst_c <span class="ot">&lt;-</span> <span class="fu">project</span>(average_sst_c, <span class="fu">crs</span>(depth_resampl))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell" data-messages="false">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="do">## Stack the average SST rasters together, calculate the mean, convert to from Kelvin to Celsius</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>average_sst_stack <span class="ot">&lt;-</span> <span class="fu">c</span>(average_sst_2008, average_sst_2009, average_sst_2010, average_sst_2011, average_sst_2012)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>mean_sst <span class="ot">&lt;-</span> <span class="fu">mean</span>(average_sst_stack, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>average_sst_c <span class="ot">&lt;-</span> mean_sst <span class="sc">-</span> <span class="fl">273.15</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="do">## Crop depth raster to the extent of the SST raster, resample to the depth raster. C</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>sst <span class="ot">&lt;-</span> <span class="fu">ext</span>(<span class="sc">-</span><span class="fl">131.9848</span>, <span class="sc">-</span><span class="fl">114.9867</span>, <span class="fl">29.99305</span>, <span class="fl">49.98842</span>) </span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>depth_cropped <span class="ot">&lt;-</span> <span class="fu">crop</span>(depth, sst)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>depth_resampl <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">resample</span>(depth_cropped, <span class="at">y =</span> average_sst_c, <span class="at">method =</span> <span class="st">"bilinear"</span>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>average_sst_c <span class="ot">&lt;-</span> <span class="fu">project</span>(average_sst_c, <span class="fu">crs</span>(depth_resampl))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 </section>
 <section id="build-a-function" class="level2">
 <h2 class="anchored" data-anchor-id="build-a-function">Build a function</h2>
 <p>In this section, we will build a function that will take the minimum and maximum sea surface temperatures and depths for suitable habitation to calculate the regions of best fit to map which areas are most suited for aquaculture cultivation. To ensure that the function is versatile, the function takes generalised inputs that will later be specified per species.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="do">## Build a function to classify ideal regions for aquaculture</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>Species_Regions <span class="ot">&lt;-</span> <span class="cf">function</span>(minimum_sst,maximum_sst,minimum_depth,maximum_depth,</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>species_name) {</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    rcl_temp <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="cn">Inf</span>, minimum_sst, <span class="dv">0</span>, <span class="co"># not suitable</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>                    minimum_sst, maximum_sst, <span class="dv">1</span>,  <span class="co"># suitable</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>                    maximum_sst, <span class="cn">Inf</span>, <span class="dv">0</span>), <span class="co"># not suitable</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>                <span class="at">ncol =</span> <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Apply the matrix to reclassify the raster, making all cells 0 or 1 or 2</span></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    temp_rcl <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">classify</span>(average_sst_c, <span class="at">rcl =</span> rcl_temp)</span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Define a reclassification matrix for temperature</span></span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    rcl_depth <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="cn">Inf</span>, minimum_depth, <span class="dv">0</span>, <span class="co"># not suitable</span></span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>                    minimum_depth, maximum_depth, <span class="dv">1</span>,  <span class="co"># suitable</span></span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>                    maximum_depth, <span class="cn">Inf</span>, <span class="dv">0</span>), <span class="co"># not suitable</span></span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>                <span class="at">ncol =</span> <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Apply the matrix to reclassify the raster, making all cells 0 or 1 or 2</span></span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    depth_rcl <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">classify</span>(depth_resampl, <span class="at">rcl =</span> rcl_depth)</span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>    combined <span class="ot">&lt;-</span> <span class="fu">c</span>(temp_rcl, depth_rcl)</span>
-<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>    suitable_zones <span class="ot">&lt;-</span> <span class="fu">lapp</span>(combined, <span class="at">fun =</span> <span class="cf">function</span>(SST,depth) SST <span class="sc">*</span> depth)</span>
-<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>    regions_rasterise <span class="ot">&lt;-</span> <span class="fu">rasterize</span>(regions, suitable_zones, <span class="at">field =</span> <span class="st">'rgn_id'</span>)</span>
-<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>    suitable_cellsize <span class="ot">&lt;-</span> <span class="fu">cellSize</span>(suitable_zones, <span class="at">unit =</span> <span class="st">"km"</span>, <span class="at">mask =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>    suitable_zones_mask <span class="ot">&lt;-</span> <span class="fu">mask</span>(suitable_cellsize, suitable_zones, <span class="at">maskvalues =</span> <span class="dv">0</span>)</span>
-<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>    zone <span class="ot">&lt;-</span> <span class="fu">zonal</span>(suitable_zones_mask, regions_rasterise, <span class="at">fun =</span> <span class="st">"sum"</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>    zone_tibble <span class="ot">&lt;-</span> <span class="fu">as_tibble</span>(zone)</span>
-<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>    zone_map <span class="ot">&lt;-</span> <span class="fu">left_join</span>(regions, zone_tibble, <span class="at">by=</span> <span class="st">'rgn_id'</span>)</span>
-<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_shape</span>(zone_map)<span class="sc">+</span></span>
-<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_basemap</span>(<span class="st">'OpenStreetMap'</span>)<span class="sc">+</span></span>
-<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_fill</span>(</span>
-<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">'area'</span>, </span>
-<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill.scale =</span> <span class="fu">tm_scale</span>(), </span>
-<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill.legend =</span> <span class="fu">tm_legend</span>(<span class="at">title =</span> <span class="st">'Suitable Area (km)'</span>, </span>
-<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a>    <span class="at">position =</span> <span class="fu">tm_pos_out</span>(<span class="st">'right'</span>)))<span class="sc">+</span></span>
-<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_title</span>(species_name)<span class="sc">+</span></span>
-<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_compass</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">'top'</span>, <span class="st">'right'</span>))</span>
-<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell" data-messages="false">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="do">## Build a function to classify ideal regions for aquaculture</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>Species_Regions <span class="ot">&lt;-</span> <span class="cf">function</span>(minimum_sst,maximum_sst,minimum_depth,maximum_depth,</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>species_name) {</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    rcl_temp <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="cn">Inf</span>, minimum_sst, <span class="dv">0</span>, <span class="co"># not suitable</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>                    minimum_sst, maximum_sst, <span class="dv">1</span>,  <span class="co"># suitable</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>                    maximum_sst, <span class="cn">Inf</span>, <span class="dv">0</span>), <span class="co"># not suitable</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>                <span class="at">ncol =</span> <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Apply the matrix to reclassify the raster, making all cells 0 or 1 or 2</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    temp_rcl <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">classify</span>(average_sst_c, <span class="at">rcl =</span> rcl_temp)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Define a reclassification matrix for temperature</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    rcl_depth <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="cn">Inf</span>, minimum_depth, <span class="dv">0</span>, <span class="co"># not suitable</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>                    minimum_depth, maximum_depth, <span class="dv">1</span>,  <span class="co"># suitable</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>                    maximum_depth, <span class="cn">Inf</span>, <span class="dv">0</span>), <span class="co"># not suitable</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>                <span class="at">ncol =</span> <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Apply the matrix to reclassify the raster, making all cells 0 or 1 or 2</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    depth_rcl <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">classify</span>(depth_resampl, <span class="at">rcl =</span> rcl_depth)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    combined <span class="ot">&lt;-</span> <span class="fu">c</span>(temp_rcl, depth_rcl)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    suitable_zones <span class="ot">&lt;-</span> <span class="fu">lapp</span>(combined, <span class="at">fun =</span> <span class="cf">function</span>(SST,depth) SST <span class="sc">*</span> depth)</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    regions_rasterise <span class="ot">&lt;-</span> <span class="fu">rasterize</span>(regions, suitable_zones, <span class="at">field =</span> <span class="st">'rgn_id'</span>)</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>    suitable_cellsize <span class="ot">&lt;-</span> <span class="fu">cellSize</span>(suitable_zones, <span class="at">unit =</span> <span class="st">"km"</span>, <span class="at">mask =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>    suitable_zones_mask <span class="ot">&lt;-</span> <span class="fu">mask</span>(suitable_cellsize, suitable_zones, <span class="at">maskvalues =</span> <span class="dv">0</span>)</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>    zone <span class="ot">&lt;-</span> <span class="fu">zonal</span>(suitable_zones_mask, regions_rasterise, <span class="at">fun =</span> <span class="st">"sum"</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>    zone_tibble <span class="ot">&lt;-</span> <span class="fu">as_tibble</span>(zone)</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>    zone_map <span class="ot">&lt;-</span> <span class="fu">left_join</span>(regions, zone_tibble, <span class="at">by=</span> <span class="st">'rgn_id'</span>)</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_shape</span>(zone_map)<span class="sc">+</span></span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_basemap</span>(<span class="st">'OpenStreetMap'</span>)<span class="sc">+</span></span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_fill</span>(</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">'area'</span>, </span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill.scale =</span> <span class="fu">tm_scale</span>(), </span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill.legend =</span> <span class="fu">tm_legend</span>(<span class="at">title =</span> <span class="st">'Suitable Area (km)'</span>, </span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>    <span class="at">position =</span> <span class="fu">tm_pos_out</span>(<span class="st">'right'</span>)))<span class="sc">+</span></span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_title</span>(species_name)<span class="sc">+</span></span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_compass</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">'top'</span>, <span class="st">'right'</span>))</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 </section>
 <section id="final-calculations-and-maps" class="level2">
 <h2 class="anchored" data-anchor-id="final-calculations-and-maps">Final calculations and maps</h2>
 <p>To visualise the most suitable regions for shrimp and oyster cultivation, the function <code>Species_Regions</code> is run for shrimp and oysters specifically. Given the design of the function, the final output is two maps, one showing ideal regions for shrimp and one showing ideal regions for oyster.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="do">## Run function on shrimp</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">Species_Regions</span>(<span class="at">minimum_sst =</span> <span class="dv">6</span>, <span class="at">maximum_sst =</span> <span class="dv">12</span>, <span class="at">minimum_depth =</span> <span class="sc">-</span><span class="dv">457</span>, <span class="at">maximum_depth =</span> <span class="sc">-</span><span class="dv">36</span>, <span class="at">species_name =</span> <span class="st">'Suitable Areas for Shrimp Development'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell" data-messages="false">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="do">## Run function on shrimp</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">Species_Regions</span>(<span class="at">minimum_sst =</span> <span class="dv">6</span>, <span class="at">maximum_sst =</span> <span class="dv">12</span>, <span class="at">minimum_depth =</span> <span class="sc">-</span><span class="dv">457</span>, <span class="at">maximum_depth =</span> <span class="sc">-</span><span class="dv">36</span>, <span class="at">species_name =</span> <span class="st">'Suitable Areas for Shrimp Development'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -359,14 +373,12 @@ Geodetic CRS:  WGS 84</code></pre>
 </div>
 </div>
 </div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="do">## Run function on oysters</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">Species_Regions</span>(<span class="at">minimum_sst =</span> <span class="dv">11</span>, <span class="at">maximum_sst =</span> <span class="dv">30</span>, <span class="at">minimum_depth =</span> <span class="sc">-</span><span class="dv">70</span>, <span class="at">maximum_depth =</span> <span class="dv">0</span>, <span class="at">species_name =</span> <span class="st">'Suitable Areas for Oyster Development'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>[plot mode] fit legend/component: Some legend items or map compoments do not
-fit well, and are therefore rescaled.
-ℹ Set the tmap option `component.autoscale = FALSE` to disable rescaling.</code></pre>
-</div>
+<div class="cell" data-messages="false">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="do">## Run function on oysters</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">Species_Regions</span>(<span class="at">minimum_sst =</span> <span class="dv">11</span>, <span class="at">maximum_sst =</span> <span class="dv">30</span>, <span class="at">minimum_depth =</span> <span class="sc">-</span><span class="dv">70</span>, <span class="at">maximum_depth =</span> <span class="dv">0</span>, <span class="at">species_name =</span> <span class="st">'Suitable Areas for Oyster Development'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
