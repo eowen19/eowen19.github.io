@@ -11,7 +11,9 @@ categories: [Quarto, R, MEDS, Geospatial]
 bibliography: references.bib
 citation: 
     url: https://eowen19.github.io/posts/EDS223-final-blog/
-image: ../"images/spot_prawn.jpg"
+image: "images/spot_prawn.jpg"
+html:
+    code-fold: true
 draft: false
 ---
 # Introduction
