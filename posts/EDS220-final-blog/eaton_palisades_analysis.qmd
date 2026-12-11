@@ -33,7 +33,7 @@ This analysis will use multiple datasets:
   - `io-lulc-9-class-labels.csv`
 
 ## Link to GitHub Repository
-https://github.com/eowen19/la_fires_analysis
+[eowen19](https://github.com/eowen19/la_fires_analysis)
 
 Before any analysis can be conducted, the relevant libraries must be loaded. This analysis will use `os`, `numpy`, `pandas`, `matplotlib.pyplot`, `geopandas`, and `xarray` for the false colour image analysis. Additional libraries of `rioxarray`, `shapely`, `pystac_client`, `planetary_computer`, and `matplotlib.patches` will be used for the land cover analysis. After loading in the libraries, we will load in our fire perimeters for the Eaton and Palisades fires, as well as the Landsat8 image from 23 February 2025. 
 

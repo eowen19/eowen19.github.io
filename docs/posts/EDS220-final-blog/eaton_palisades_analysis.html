@@ -240,9 +240,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="link-to-github-repository" class="level2">
 <h2 class="anchored" data-anchor-id="link-to-github-repository">Link to GitHub Repository</h2>
-<p>https://github.com/eowen19/la_fires_analysis</p>
+<p><a href="https://github.com/eowen19/la_fires_analysis">eowen19</a></p>
 <p>Before any analysis can be conducted, the relevant libraries must be loaded. This analysis will use <code>os</code>, <code>numpy</code>, <code>pandas</code>, <code>matplotlib.pyplot</code>, <code>geopandas</code>, and <code>xarray</code> for the false colour image analysis. Additional libraries of <code>rioxarray</code>, <code>shapely</code>, <code>pystac_client</code>, <code>planetary_computer</code>, and <code>matplotlib.patches</code> will be used for the land cover analysis. After loading in the libraries, we will load in our fire perimeters for the Eaton and Palisades fires, as well as the Landsat8 image from 23 February 2025.</p>
-<div id="1fceb010" class="cell" data-execution_count="1">
+<div id="c804fbd2" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Import libraries</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -287,7 +287,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="false-colour-analysis">False Colour Analysis</h2>
 <p>The first analysis within this blog will look at an after-fire image (captured 23 February 2025) to better understand the changes in areas within the perimeters of the Eaton and Palisades fires.</p>
 <p>Once our libraries and data are loaded, we then will want to isolate the specific bands that we want to view in the final image. For this analysis, we will be looking at false colour imagery, and thus want to look at the near-infrared, short-wave infrared, and red bands. Once isolating these bands, we will want to replace any NA values with zeros. The final product of this section will produce an image from Landsat8 showing our region of interest (ROI) in a false colour composite. This will be expanded on further in the next section, however, the benefit of the false colour composite is that we can more clearly see variations in the land cover than we might be able to in a true colour composite.</p>
-<div id="72d44e98" class="cell" data-execution_count="2">
+<div id="b70551b1" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Isolate NAs within the bands</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>bands <span class="op">=</span> [<span class="st">'red'</span>, <span class="st">'nir08'</span>, <span class="st">'swir22'</span>]</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Replace NA values with zeros</span></span>
@@ -303,7 +303,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Before plotting the fire perimeters to the Landsat8 image, we will first need to ensure that the coordinate reference systems (CRS) match for all three datasets. The initial Landsat8 image did not have a CRS set, so we will first need to write the CRS to it - in this instance, we are using EPSG: 32611. After setting the Landsat8 CRS, we must ensure that the Eaton and Palisades fire perimeter CRSs also match the Landsat8 CRS. This can be done with the <code>.to_crs()</code> function as seen below. While not demonstrated in this code chunk, if we added a print statement or an assert test, we would see that all three CRSs now match - we are now ready to plot the perimeters with the Landsat8 image in false colour composite.</p>
-<div id="d043a687" class="cell" data-execution_count="3">
+<div id="127e4f98" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Use `rio.write_crs()` to recover the Landsat dataset CRS</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>landsat <span class="op">=</span> landsat.rio.write_crs(<span class="st">'EPSG:32611'</span>, inplace<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Match Eaton, Palisades CRSs to Landsat CRS</span></span>
@@ -311,7 +311,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>palisades <span class="op">=</span> palisades.to_crs(landsat.rio.crs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>We are now ready to plot our false colour imagery with the perimeters of the Eaton and Palisades fires. We will first identify the maximum coordinates for each perimeter with <code>.get_coordinates().max()</code>, and then locate those coordinates together with <code>.iloc</code>. Once these coordinates are identified and located, we are ready to plot our image. Using the <code>matplotlib.pyplot</code> library, we first set the parameters of our plot before loading our false colour image in. To ensure that the perimeters are on top of the Landsat8 image (and therefore visible), we load the perimeters after loading the Landsat8 image. While adding the perimeters, we also give each an outline colour and a label so that they are easily identified on the final image. Finally, we set the title, x-axis, and y-axis labels, create a legend, and label the fires on the final map product.</p>
-<div id="7e9fd912" class="cell" data-execution_count="4">
+<div id="191901eb" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Finding max coordinates of fire polygons</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>eaton_max <span class="op">=</span> eaton.geometry.get_coordinates().<span class="bu">max</span>()</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>palisades_max <span class="op">=</span> palisades.geometry.get_coordinates().<span class="bu">max</span>()</span>
@@ -359,7 +359,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="land-cover-analysis">Land Cover Analysis</h2>
 <p>The second analysis presented in this blog will assess land cover within the Eaton fire perimeter, using land cover classifications from 2023. While the land cover classifications are from 2023 and the fire burned in early 2025, it is reasonable to assume that minimal changes occurred to the land cover classifications between 2023 and early January of 2025, when the fire burned through the area.</p>
 <p>The initial steps necessary to conduct this analysis include creating the bounding box <code>eaton_bbox</code> and ensuring that it matches the desired CRS (EPSG:4326). We will then access the Microsoft Planetary Computer data catalogue to recover the annual land use/land cover data. This data is then saved as <code>eaton_items</code>.</p>
-<div id="256f2f64" class="cell" data-execution_count="5">
+<div id="4fb748c0" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create list of bounding box coords for search in 4326 CRS</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>eaton_bbox <span class="op">=</span> <span class="bu">list</span>(eaton.to_crs(<span class="st">'epsg:4326'</span>).total_bounds)</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Open MPC data catalog</span></span>
@@ -375,7 +375,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>eaton_items <span class="op">=</span> eaton_search.item_collection()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>In this next section, we will isolate the specific columns that we will use in our analysis with a for-loop, as well as asserting that the year is 2023. We will then call the image that will utilise in our analysis with <code>Image(url = item.assets['rendered_preview'].href, width=600)</code>. We will next isolate the raster (as <code>lulc</code>) from the dataset, and use <code>squeeze</code> to drop the band that is not in use.</p>
-<div id="36f6eed0" class="cell" data-execution_count="6">
+<div id="511a127e" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> item <span class="kw">in</span> eaton_items: </span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    item.<span class="bu">id</span>, item.properties[<span class="st">'start_datetime'</span>], item.properties[<span class="st">'end_datetime'</span>]</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -397,7 +397,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>lulc <span class="op">=</span> lulc.squeeze(<span class="st">'band'</span>, drop<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>In this next section, we will transform our isolated raster into a GeoDataFrame and save it as <code>lulc_bbox</code>; we will then match both the <code>lulc.bbox</code> and <code>eaton</code> datasets to the <code>ca</code> CRS with <code>.to_crs()</code>. We then ensure that the <code>eaton_match</code> and <code>lulc.rio.crs</code> have matched CRSs with <code>.to_crs()</code> and an assert test. Finally, we clip the <code>lulc</code> raster to the specific geometry of the Eaton fire perimeter with <code>.rio.clip_box()</code>.</p>
-<div id="e109209c" class="cell" data-execution_count="7">
+<div id="c51dc065" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create GeoDataFrame from raster bounding box</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>lulc_bbox <span class="op">=</span> gpd.GeoDataFrame(geometry <span class="op">=</span> [box(<span class="op">*</span>lulc.rio.bounds())],</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>                             crs <span class="op">=</span> lulc.rio.crs)</span>
@@ -418,7 +418,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>In this final section, we will create an image showing the land cover classifications within the Eaton fire perimeter. The land cover classifications are represented by colour and identified in the accompanying legend.</p>
-<div id="730eb6ef" class="cell" data-execution_count="8">
+<div id="42695cb0" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Classes present in the clipped raster (without No Data)</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>eaton_present <span class="op">=</span> labels[labels[<span class="st">'code'</span>].isin(np.unique(eaton_lulc_clip)) <span class="op">&amp;</span> (labels[<span class="st">'code'</span>] <span class="op">!=</span> <span class="dv">0</span>)]</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co"># One legend entry per class</span></span>
