@@ -214,9 +214,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#load-r-libraries-and-datasets" id="toc-load-r-libraries-and-datasets" class="nav-link" data-scroll-target="#load-r-libraries-and-datasets">Load R libraries and datasets</a></li>
   <li><a href="#refine-data" id="toc-refine-data" class="nav-link" data-scroll-target="#refine-data">Refine data</a></li>
   <li><a href="#build-a-function" id="toc-build-a-function" class="nav-link" data-scroll-target="#build-a-function">Build a function</a></li>
-  <li><a href="#final-calculations-and-maps" id="toc-final-calculations-and-maps" class="nav-link" data-scroll-target="#final-calculations-and-maps">Final calculations and maps</a></li>
+  <li><a href="#final-calculations-and-maps" id="toc-final-calculations-and-maps" class="nav-link" data-scroll-target="#final-calculations-and-maps">Final calculations and maps</a>
+  <ul class="collapse">
+  <li><a href="#ideal-regions-for-shrimp" id="toc-ideal-regions-for-shrimp" class="nav-link" data-scroll-target="#ideal-regions-for-shrimp">Ideal regions for shrimp</a></li>
+  <li><a href="#ideal-regions-for-oysters" id="toc-ideal-regions-for-oysters" class="nav-link" data-scroll-target="#ideal-regions-for-oysters">Ideal regions for oysters</a></li>
+  </ul></li>
   </ul></li>
   <li><a href="#conclusions" id="toc-conclusions" class="nav-link" data-scroll-target="#conclusions">Conclusions</a></li>
+  <li><a href="#citations" id="toc-citations" class="nav-link" data-scroll-target="#citations">Citations</a></li>
   </ul>
 </nav>
     </div>
@@ -232,13 +237,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="images/spot_prawn.jpg" class="img-fluid figure-img"></p>
-<figcaption>Spot Prawn</figcaption>
+<figcaption>A Spot Prawn</figcaption>
 </figure>
 </div>
 <section id="about" class="level2">
 <h2 class="anchored" data-anchor-id="about">About</h2>
-<p>Understanding the most ideal regions for aquaculture cultivation is key in understanding ocean health and sustainable aquaculture. Not only does sustainable aquaculture help increase and diverse food sources, but it also helps maintain ocean health within the region (https://caseagrant.ucsd.edu/our-work/discover-california-seafood/aquaculture-california). Within this analysis, oyster and shrimp are used as species of study, however, any aquatic species living and developing along the coastline of Washington, Oregon, and California.</p>
-<p>This blog analysis assesses ocean depth and sea surface temperature to calculate the most appropriate zones to cultivate oysters and shrimp. The greater region of study is the Pacifc Coast of the United States, reaching from the Canadian border in the North to the Mexican border in the South. For the shrimp, the most suitable area for cultivation is off the coast of Oregon. For oysters, the most suitable area for cultivation is off the Central Coast of California. Understanding the areas that are most suitable for development is key in understanding how continued species richness can be cultivated, as well as how to best protect species that are threatened, either from predation or exploitation.</p>
+<p>Understanding the most ideal regions for aquaculture cultivation is key in understanding ocean health and sustainable aquaculture. Not only does sustainable aquaculture help increase and diversify food resources, but it also helps maintain ocean health within the region (Coomber, 2026). As there continue to be issues with food resources globally, understanding, developing, and maintaining sustainable aquaculture has become increasingly more relevant and necessary. The Pacific coastline of the United States is host to diverse marine environments, making the region an ideal candidate for off-shore sustainable aquaculture. Within this analysis, oyster and shrimp are used as species of study, however, any aquatic species living and developing along the coastline of Washington, Oregon, and California could be evaluated with these functions, provided there is sufficient data.</p>
+<p>This blog analysis assesses ocean depth and sea surface temperature to calculate the most appropriate zones to cultivate oysters and shrimp. The greater region of study is the Pacifc Coast of the United States, reaching from the Canadian border in the North to the Mexican border in the South. For the shrimp, the most suitable area for cultivation is off the coast of Oregon. For oysters, the most suitable area for cultivation is off the Central Coast of California. Understanding the areas that are most suitable for development is a key aspect in understanding how continued species richness can be cultivated, as well as how to best protect species that are threatened, either from predation or exploitation. Furthermore, understanding what regions host what species most efficiently allows for cultivation to occur with the greatest chances of success.</p>
 </section>
 <section id="data-access" class="level2">
 <h2 class="anchored" data-anchor-id="data-access">Data Access</h2>
@@ -284,7 +289,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="refine-data" class="level2">
 <h2 class="anchored" data-anchor-id="refine-data">Refine data</h2>
-<p>After loading in the libraries and the data, the work of refining the data down begins. The first step will be to stack the five rasters of average annual sea surface temperature into one raster, denoted as <code>average_sst_stack</code>. This provides an average sea surface temperature raster that we can go on to use in our calculations. We will then use that raster to calculate the mean sea surface temperature, as well as converting the mean sea surface temperature value from Kelvin to Celsius. The depth raster is then cropped to match the extent of the sea surface temperature raster, and the CRSs are checked to ensure that they match.</p>
+<p>After loading in the libraries and the data, the work of refining the data down begins. The first step will be to stack the five rasters of average annual sea surface temperature into one raster, denoted as <code>average_sst_stack</code>. This provides an average sea surface temperature raster that we can go on to use in our calculations. The average sea surface data was sourced from NOAA’s 5km Daily Global Satellite Sea Surface Temperature Anomoly v3.1, further details which can be found <a href="https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php">here</a>. We will then use that raster to calculate the mean sea surface temperature, as well as converting the mean sea surface temperature value from Kelvin to Celsius. The ocean depth raster is then cropped to match the extent of the sea surface temperature raster, and the CRSs are checked to ensure that they match. The ocean depth raster is derived from the General Bathymetric Chart of the Oceans (GEBCO), of which further details can be found <a href="https://www.gebco.net/data-products/gridded-bathymetry-data#area">here</a>.</p>
 <div class="cell" data-messages="false">
 <details class="code-fold">
 <summary>Code</summary>
@@ -303,7 +308,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="build-a-function" class="level2">
 <h2 class="anchored" data-anchor-id="build-a-function">Build a function</h2>
-<p>In this section, we will build a function that will take the minimum and maximum sea surface temperatures and depths for suitable habitation to calculate the regions of best fit to map which areas are most suited for aquaculture cultivation. To ensure that the function is versatile, the function takes generalised inputs that will later be specified per species.</p>
+<p>In this section, we will build a function that will take the minimum and maximum sea surface temperatures and depths for suitable habitation to calculate the regions of best fit to map which areas are most suited for aquaculture cultivation. To ensure that the function is versatile, the function takes generalised inputs of <code>minimum_sst</code>, <code>maximum_sst</code>, <code>minimum_depth</code>, and <code>maximum_depth</code> that can later be specified per species.</p>
 <div class="cell" data-messages="false">
 <details class="code-fold">
 <summary>Code</summary>
@@ -359,6 +364,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="final-calculations-and-maps" class="level2">
 <h2 class="anchored" data-anchor-id="final-calculations-and-maps">Final calculations and maps</h2>
 <p>To visualise the most suitable regions for shrimp and oyster cultivation, the function <code>Species_Regions</code> is run for shrimp and oysters specifically. Given the design of the function, the final output is two maps, one showing ideal regions for shrimp and one showing ideal regions for oyster.</p>
+<section id="ideal-regions-for-shrimp" class="level3">
+<h3 class="anchored" data-anchor-id="ideal-regions-for-shrimp">Ideal regions for shrimp</h3>
+<p>For shrimp, the ideal minimum sea surface temperature is 6C, while the maximum sea surface temperature is 12C. The deepest they can thrive is -457 metres below sea below, while the shallowest is -36 metres below sea level. As such, the following map shows the region off the coast of Oregon that is most suitable for their aquaculture development.</p>
 <div class="cell" data-messages="false">
 <details class="code-fold">
 <summary>Code</summary>
@@ -373,6 +381,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
+</section>
+<section id="ideal-regions-for-oysters" class="level3">
+<h3 class="anchored" data-anchor-id="ideal-regions-for-oysters">Ideal regions for oysters</h3>
+<p>For oysters, the ideal minimum sea surface temperature is 11C, while the maximum sea surface temperature is 30C. The deepest they can thrive is -70 metres below sea below, while the shallowest is 0 metres below sea level (at sea level). As such, the following map shows the region off the Central Coast of California that is most suitable for their aquaculture development.</p>
 <div class="cell" data-messages="false">
 <details class="code-fold">
 <summary>Code</summary>
@@ -389,9 +401,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section>
 </section>
+</section>
 <section id="conclusions" class="level1">
 <h1>Conclusions</h1>
-<p>From this analysis, we can see that shrimp have the most suitable areas along the Oregon coastline, followed by the Washington coastline. Conversely, oysters have the most suitable areas along the Central Coast of California, specifically the region spanning from the San Francisco Bay to Point Conception. When developing at plan for future potential cultivation, these are the areas that should be targeted, as there is the greatest likelihood of success.</p>
+<p>From this analysis, we can see that shrimp have the most suitable areas along the Oregon coastline, followed by the Washington coastline. Conversely, oysters have the most suitable areas along the Central Coast of California, specifically the region spanning from the San Francisco Bay to Point Conception. When developing at plan for future potential cultivation, these are the areas that should be targeted, as there is the greatest likelihood of success. It should be noted that this analysis is fairly generalised, and should be understood with such caveat - for specific aquaculture development, precise species selection would occur, with potentially for narrow marine environments becoming necessary. However, this analysis does serve as a preliminary investigation of suitable environments off the Pacific Coast of the United States.</p>
+</section>
+<section id="citations" class="level1">
+<h1>Citations</h1>
+<p>Coomber, C. (2026). ‘Aquaculture in California’. Sea Grant California, Scripps Institute of Oceanography. <a href="https://caseagrant.ucsd.edu/our-work/discover-california-seafood/aquaculture-california">Sea Grant California</a></p>
+<p>Coral Reef Watch. (2018). <em>NOAA 5km Daily Global Satellite Sea Surface Temperature Anomoly v3.1</em> [Dataset]. National Environmental Satellite, Data, and Information Service, NOAA. <a href="https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php">Daily Global 5km Satellite Sea Surface Temperature Anomoly</a></p>
+<p>EEZ Boundaries. (no date). <em>Exclusive Economic Zones</em> [Dataset]. Marineregions.org. <a href="https://www.marineregions.org/eez.php">Marine Regions</a></p>
+<p>General Bathymetric Chart of the Ocean (GEBCO). (2026). <em>Bathymetry</em> [Dataset]. General Bathymetric Chart of the Ocean, British Oceanographic Data Centre. <a href="https://www.gebco.net/data-products/gridded-bathymetry-data#area">GEBCO</a></p>
+<p>SeaLifeBase. (2026). <em>Species Search</em> [Dataset]. SeaLifeBase. <a href="https://caseagrant.ucsd.edu/our-work/discover-california-seafood/aquaculture-california">SeaLifeBase</a></p>
 
 
 </section>
